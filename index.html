@@ -6,10 +6,11 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
   <meta name="description"
-        content="Portfolio mit Projekten aus Digital Business & AI und Web Engineering.">
+        content="Portfolio von Prithish Chandramoorthy: Web Engineering, WerkSpot, StudyShift und BFH Lost & Found.">
 
-  <title>Web Engineering | Mein Portfolio</title>
+  <title>Prithish Chandramoorthy | Web Engineering Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -34,8 +35,10 @@
       <p>Digital Business & AI | BFH</p>
 
       <h1 id="hero-title">
-        Mein Web Engineering Portfolio
+        <span>Prithish</span>
+        <span>Chandramoorthy.</span>
       </h1>
+      <p class="hero-role">Web Engineering · Digital Business &amp; AI</p>
       <p>
         Digitale Ideen, Webprojekte und Konzepte aus meinem Studium:
         Hier zeige ich, wie ich Technik, Daten und
@@ -54,8 +57,9 @@
         <div class="about-copy">
           <h2 id="about-title">Technologie verstehen. Lösungen gestalten.</h2>
           <p class="about-lead">
-            Ich studiere Digital Business &amp; AI an der Berner
-            Fachhochschule (BFH) und interessiere mich dafür,
+            Ich bin Prithish Chandramoorthy und studiere
+            Digital Business &amp; AI an der Berner Fachhochschule (BFH).
+            Mich interessiert,
             wie aus digitalen Ideen nutzbare Anwendungen entstehen.
           </p>
           <p>
@@ -104,10 +108,39 @@
         Die Illustrationen visualisieren die Projektideen und sind keine App-Screenshots.
       </p>
 
+      <!-- Dynamische Projektsuche: JavaScript & DOM (BFH Vorlesung 2) -->
+      <div class="project-controls" aria-label="Projekte durchsuchen und filtern">
+        <div class="project-search">
+          <label for="project-search-input">Projekte durchsuchen</label>
+          <input id="project-search-input" type="search"
+                 placeholder="z. B. WerkSpot, KI, BPMN"
+                 autocomplete="off" aria-describedby="project-search-help">
+          <p id="project-search-help" class="project-search-help">
+            Suche nach Namen, Beschreibung oder Technologien.
+          </p>
+        </div>
+        <div class="project-filter-area">
+          <span class="project-filter-label" id="project-filter-label">Projektkategorie</span>
+          <div class="project-filters" role="group" aria-labelledby="project-filter-label">
+            <button type="button" class="filter-button is-active" data-filter="alle" aria-pressed="true">Alle</button>
+            <button type="button" class="filter-button" data-filter="webapp" aria-pressed="false">Webanwendung</button>
+            <button type="button" class="filter-button" data-filter="konzept" aria-pressed="false">Konzept</button>
+            <button type="button" class="filter-button" data-filter="team" aria-pressed="false">Gruppenprojekt</button>
+          </div>
+        </div>
+      </div>
+      <p id="project-results" class="project-results" role="status" aria-live="polite" aria-atomic="true">
+        3 von 3 Projekten angezeigt.
+      </p>
+      <div id="project-no-results" class="project-no-results" hidden>
+        <p>Keine passenden Projekte gefunden.</p>
+        <button class="filter-reset" type="button">Suche und Filter zurücksetzen</button>
+      </div>
+
       <div class="project-grid">
 
         <!-- WerkSpot: realisierte Webanwendung -->
-        <article class="project-card" aria-labelledby="projekt-werkspot">
+        <article class="project-card" data-category="webapp" aria-labelledby="projekt-werkspot">
           <img class="project-image" src="werkspot.svg"
                alt="Illustration einer Stadtkarte mit Parkfeld-Markierungen und einer Route für WerkSpot"
                width="1200" height="675" loading="lazy" decoding="async">
@@ -137,7 +170,7 @@
         </article>
 
         <!-- StudyShift: als Konzept kennzeichnen, keine fertige App behaupten -->
-        <article class="project-card" aria-labelledby="projekt-studyshift">
+        <article class="project-card" data-category="konzept" aria-labelledby="projekt-studyshift">
           <img class="project-image" src="studyshift.svg"
                alt="Illustration eines Wochenplaners mit Kalenderblöcken und KI-Symbol für StudyShift"
                width="1200" height="675" loading="lazy" decoding="async">
@@ -166,7 +199,7 @@
         </article>
 
         <!-- Lost & Found: Gruppenprojekt und Konzeption transparent darstellen -->
-        <article class="project-card" aria-labelledby="projekt-lostfound">
+        <article class="project-card" data-category="team" aria-labelledby="projekt-lostfound">
           <img class="project-image" src="lost-found.svg"
                alt="Illustration einer Fundgegenstand-Karte mit Lupe und Verbindungslinien für Lost & Found"
                width="1200" height="675" loading="lazy" decoding="async">
@@ -212,7 +245,7 @@
       <div class="skill-grid">
         <article class="skill-card">
           <div class="skill-card-heading">
-            <span class="skill-index" aria-hidden="true">01</span>
+            <span class="skill-index" aria-hidden="true">1.</span>
             <h3>Webentwicklung</h3>
           </div>
           <p>Struktur, Gestaltung und erste interaktive Funktionen von Websites.</p>
@@ -226,7 +259,7 @@
 
         <article class="skill-card">
           <div class="skill-card-heading">
-            <span class="skill-index" aria-hidden="true">02</span>
+            <span class="skill-index" aria-hidden="true">2.</span>
             <h3>Daten &amp; Schnittstellen</h3>
           </div>
           <p>Grundlagen der Datenmodellierung und der Anbindung externer Datenquellen.</p>
@@ -240,7 +273,7 @@
 
         <article class="skill-card">
           <div class="skill-card-heading">
-            <span class="skill-index" aria-hidden="true">03</span>
+            <span class="skill-index" aria-hidden="true">3.</span>
             <h3>Konzeption &amp; UX</h3>
           </div>
           <p>Prozesse und Anforderungen darstellen sowie digitale Lösungen planen.</p>
@@ -254,7 +287,7 @@
 
         <article class="skill-card">
           <div class="skill-card-heading">
-            <span class="skill-index" aria-hidden="true">04</span>
+            <span class="skill-index" aria-hidden="true">4.</span>
             <h3>Werkzeuge &amp; Deployment</h3>
           </div>
           <p>Versionierung, Projektverwaltung und Veröffentlichung von Webprojekten.</p>
@@ -285,7 +318,7 @@
   </main>
   <!-- Fussbereich -->
   <footer class="site-footer">
-    <p>© 2026 | Web Engineering Portfolio</p>
+    <p>© 2026 Prithish Chandramoorthy · Web Engineering Portfolio</p>
   </footer>
 
 </body>
