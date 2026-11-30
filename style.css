@@ -200,7 +200,7 @@ h2 {
 }
 .project-card:hover { border-color: #7aa48b; transform: translateY(-3px); }
 .project-card::before {
-  content: "PROJEKT 0" counter(project);
+  content: "PROJEKT " counter(project);
   position: absolute;
   z-index: 1;
   top: 1rem;
