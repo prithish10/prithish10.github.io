@@ -555,3 +555,169 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   .filter-button, .filter-reset { transition: none; }
 }
+
+/* AP07 – GitHub REST API Bereich */
+
+.github-section > p {
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+.github-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  margin: 1.5rem 0 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.github-person {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.github-person img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.github-person h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+#github-handle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.github-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.github-stats > div {
+  min-width: 125px;
+}
+
+.github-stats dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.github-stats dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.github-subtitle {
+  margin: 2rem 0 1rem;
+  font-size: 1.3rem;
+}
+
+/* Repository-Karten */
+.github-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.github-repo-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.github-repo-card h4 {
+  margin: 0 0 0.7rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.github-repo-card a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.github-repo-card a:hover {
+  text-decoration: underline;
+}
+
+.github-repo-card p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.github-repo-card .github-meta {
+  margin-top: auto;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.github-retry {
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.github-retry:hover {
+  background: var(--accent-hover);
+}
+
+.github-retry:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Versteckte Elemente bleiben unsichtbar */
+.github-section [hidden] {
+  display: none !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .github-repo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Smartphone */
+@media (max-width: 600px) {
+  .github-repo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .github-summary {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .github-stats {
+    justify-content: space-between;
+  }
+}
