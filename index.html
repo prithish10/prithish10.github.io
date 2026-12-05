@@ -9,8 +9,9 @@
         content="Portfolio von Prithish Chandramoorthy: Web Engineering, WerkSpot, StudyShift und BFH Lost & Found.">
 
   <title>Prithish Chandramoorthy | Web Engineering Portfolio</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  
+<link rel="stylesheet" href="style.css?v=8">
+<script src="script.js?v=8" defer></script>
 </head>
 
 <body>
@@ -30,85 +31,6 @@
   </header>
 
   <main id="start">
-
-
-<!-- AP07: Dynamisches GitHub-Profil -->
-<section id="github" class="github-section"
-         aria-labelledby="github-title">
-
-  <p class="section-kicker">GitHub & Open Source</p>
-
-  <h2 id="github-title">Mein GitHub in Zahlen.</h2>
-
-  <p>
-    Hier siehst du mein öffentliches GitHub-Profil und
-    meine zuletzt aktualisierten Repositories.
-    Die Informationen werden automatisch über
-    die GitHub REST API geladen.
-  </p>
-
-  <!-- GitHub-Profil und Kennzahlen -->
-  <div id="github-summary" class="github-summary" hidden>
-
-    <div class="github-person">
-      <img id="github-avatar"
-           alt="GitHub-Profilbild"
-           width="64" height="64" hidden>
-
-      <div>
-        <h3 id="github-name"></h3>
-        <p id="github-handle"></p>
-      </div>
-    </div>
-
-    <dl class="github-stats">
-      <div>
-        <dt>Öffentliche Repositories</dt>
-        <dd id="github-count">–</dd>
-      </div>
-
-      <div>
-        <dt>Follower</dt>
-        <dd id="github-followers">–</dd>
-      </div>
-    </dl>
-  </div>
-
-  <!-- Dynamisch geladene Repositories -->
-  <h3 class="github-subtitle">
-    Zuletzt aktualisierte Repositories
-  </h3>
-
-  <div id="github-repos" class="github-repo-grid">
-  </div>
-
-  <!-- Lade- und Fehlermeldungen -->
-  <p id="github-status" role="status" aria-live="polite">
-    GitHub-Daten werden geladen …
-  </p>
-
-  <button id="github-retry"
-          class="github-retry"
-          type="button" hidden>
-    Erneut versuchen
-  </button>
-
-  <p>
-    <a href="https://github.com/prithish10"
-       target="_blank"
-       rel="noopener noreferrer">
-      Alle Repositories auf GitHub ansehen ↗
-    </a>
-  </p>
-
-  <noscript>
-    <p>
-      Für die dynamischen GitHub-Daten wird
-      JavaScript benötigt.
-    </p>
-  </noscript>
-
-</section>
     
     <!-- Startbereich -->
     <section class="hero" aria-labelledby="hero-title">
@@ -381,6 +303,126 @@
       </div>
     </section>
 
+   <!-- AP07: Dynamisches GitHub-Profil -->
+<section id="github" class="github-section"
+         aria-labelledby="github-title">
+
+  <p class="section-kicker">GitHub & Open Source</p>
+
+  <h2 id="github-title">Mein GitHub in Zahlen.</h2>
+
+  <p>
+    Hier siehst du mein öffentliches GitHub-Profil und
+    meine zuletzt aktualisierten Repositories.
+    Die Informationen werden automatisch über
+    die GitHub REST API geladen.
+  </p>
+
+  <!-- GitHub-Profil und Kennzahlen -->
+  <div id="github-summary" class="github-summary" hidden>
+
+    <div class="github-person">
+      <img id="github-avatar"
+           alt="GitHub-Profilbild"
+           width="64" height="64" hidden>
+
+      <div>
+        <h3 id="github-name"></h3>
+        <p id="github-handle"></p>
+      </div>
+    </div>
+
+    <dl class="github-stats">
+      <div>
+        <dt>Öffentliche Repositories</dt>
+        <dd id="github-count">–</dd>
+      </div>
+
+      <div>
+        <dt>Follower</dt>
+        <dd id="github-followers">–</dd>
+      </div>
+    </dl>
+  </div>
+
+<!-- AP8: Statistik der Hauptsprachen -->
+<div id="github-insights" class="github-insights" hidden>
+  <h3 id="github-languages-title">
+    Meine Repository-Sprachen
+  </h3>
+
+  <p class="github-insights-note">
+    Pro Repository wird eine Hauptsprache gezählt.
+    Die Auswertung umfasst bis zu 500 öffentliche Repositories.
+  </p>
+
+  <ol id="github-language-chart"
+      class="github-language-chart"
+      aria-label="Anzahl Repositories nach Hauptsprache">
+  </ol>
+</div>
+  
+  <!-- Dynamisch geladene Repositories -->
+  <h3 class="github-subtitle">
+    Zuletzt aktualisierte Repositories
+  </h3>
+
+<!-- AP8: Repository-Pagination -->
+<nav id="github-pagination"
+     class="github-pagination"
+     aria-label="Repository-Seiten"
+     hidden>
+
+  <button id="github-prev" type="button">
+    ← Zurück
+  </button>
+
+  <span id="github-page-info" aria-live="polite">
+    Seite 1 von 1
+  </span>
+
+  <button id="github-next" type="button">
+    Weiter →
+  </button>
+
+</nav>
+
+
+  <!-- Lade- und Fehlermeldungen -->
+  <p id="github-status" role="status" aria-live="polite">
+    GitHub-Daten werden geladen …
+  </p>
+
+  <button id="github-retry"
+          class="github-retry"
+          type="button" hidden>
+    Erneut versuchen
+  </button>
+
+<button id="github-refresh"
+        class="github-refresh"
+        type="button"
+        hidden>
+  GitHub-Daten aktualisieren
+</button>
+
+  <p>
+    <a href="https://github.com/prithish10"
+       target="_blank"
+       rel="noopener noreferrer">
+      Alle Repositories auf GitHub ansehen ↗
+    </a>
+  </p>
+
+  <noscript>
+    <p>
+      Für die dynamischen GitHub-Daten wird
+      JavaScript benötigt.
+    </p>
+  </noscript>
+
+</section>
+    
     <!-- Kontakt -->
     <section id="kontakt" class="contact">
       <h2>Kontakt</h2>
