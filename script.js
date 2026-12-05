@@ -71,12 +71,18 @@
   updateProjects();
 })();
 
-/* AP07: Oeffentliche GitHub-Daten mit REST und Fetch laden */
+
+/* AP8: GitHub REST API – Caching, Pagination und Statistik */
 (() => {
   "use strict";
 
   const username = "prithish10";
-  const baseUrl = `https://api.github.com/users/${username}`;
+  const apiUrl = `https://api.github.com/users/${username}`;
+  const cacheKey = "portfolio-github-ap08-v1";
+  const cacheDuration = 10 * 60 * 1000; // 10 Minuten
+  const pageSize = 2;                  // 2 sichtbare Karten pro Seite
+  const apiPageSize = 100;             // GitHub: max. 100 pro Anfrage
+  const maxApiPages = 5;               // Sicherheitsgrenze: max. 500 Repos
 
   const ui = {
     summary: document.querySelector("#github-summary"),
@@ -85,12 +91,55 @@
     handle: document.querySelector("#github-handle"),
     count: document.querySelector("#github-count"),
     followers: document.querySelector("#github-followers"),
+    chart: document.querySelector("#github-language-chart"),
+    insights: document.querySelector("#github-insights"),
     repos: document.querySelector("#github-repos"),
+    pagination: document.querySelector("#github-pagination"),
+    previous: document.querySelector("#github-prev"),
+    next: document.querySelector("#github-next"),
+    pageInfo: document.querySelector("#github-page-info"),
     status: document.querySelector("#github-status"),
     retry: document.querySelector("#github-retry"),
+    refresh: document.querySelector("#github-refresh"),
   };
 
   if (Object.values(ui).some((element) => !element)) return;
+
+  let repositories = [];
+  let currentPage = 1;
+  let source = "";
+  let loading = false;
+
+  function readCache() {
+    try {
+      const entry = JSON.parse(sessionStorage.getItem(cacheKey));
+
+      if (!entry || !entry.profile ||
+          !Array.isArray(entry.repositories)) return null;
+
+      if (!Number.isFinite(entry.savedAt) ||
+          Date.now() - entry.savedAt < 0 ||
+          Date.now() - entry.savedAt >= cacheDuration) {
+        return null;
+      }
+
+      return entry;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCache(profile, repos) {
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({
+        savedAt: Date.now(),
+        profile,
+        repositories: repos,
+      }));
+    } catch {
+      // Speicher möglicherweise deaktiviert oder voll
+    }
+  }
 
   async function getJson(url) {
     const controller = new AbortController();
@@ -98,18 +147,20 @@
 
     try {
       const response = await fetch(url, {
-        headers: { Accept: "application/vnd.github+json" },
+        headers: {
+          Accept: "application/vnd.github+json",
+        },
         signal: controller.signal,
       });
 
       if (!response.ok) {
         if (response.status === 403 || response.status === 429) {
           throw new Error(
-            "GitHub begrenzt derzeit die API-Anfragen. Bitte später erneut versuchen."
+            "GitHub begrenzt gerade die API-Anfragen."
           );
         }
 
-        throw new Error(`GitHub antwortet mit HTTP ${response.status}.`);
+        throw new Error(`GitHub-Fehler: HTTP ${response.status}`);
       }
 
       return await response.json();
@@ -118,23 +169,143 @@
     }
   }
 
+  // API-seitige Pagination: mehrere GitHub-Seiten abrufen
+  async function getAllRepositories() {
+    const all = [];
+
+    for (let page = 1; page <= maxApiPages; page++) {
+      const url =
+        `${apiUrl}/repos?sort=updated&type=owner` +
+        `&per_page=${apiPageSize}&page=${page}`;
+
+      const batch = await getJson(url);
+
+      if (!Array.isArray(batch)) {
+        throw new Error("Unerwartete Repository-Daten.");
+      }
+
+      all.push(...batch.filter(
+        (repo) => repo && typeof repo.name === "string"
+      ));
+
+      if (batch.length < apiPageSize) break;
+    }
+
+    return all;
+  }
+
+  function showProfile(profile) {
+    ui.name.textContent =
+      profile.name || profile.login || "GitHub-Profil";
+
+    ui.handle.textContent = `@${profile.login || username}`;
+
+    ui.count.textContent = Number.isFinite(profile.public_repos)
+      ? profile.public_repos
+      : "–";
+
+    ui.followers.textContent = Number.isFinite(profile.followers)
+      ? profile.followers
+      : "–";
+
+    ui.avatar.hidden = true;
+
+    if (typeof profile.avatar_url === "string") {
+      try {
+        const imageUrl = new URL(profile.avatar_url);
+
+        if (
+          imageUrl.protocol === "https:" &&
+          imageUrl.hostname === "avatars.githubusercontent.com"
+        ) {
+          ui.avatar.src = imageUrl.href;
+          ui.avatar.hidden = false;
+        }
+      } catch {
+        // Ungültige URL: Bild bleibt ausgeblendet
+      }
+    }
+
+    ui.summary.hidden = false;
+  }
+
+  // Hauptsprachen der Repositories zählen und darstellen
+  function showLanguageChart(repos) {
+    const counts = new Map();
+
+    for (const repo of repos) {
+      const language =
+        typeof repo.language === "string" && repo.language.trim()
+          ? repo.language
+          : "Nicht angegeben";
+
+      counts.set(language, (counts.get(language) || 0) + 1);
+    }
+
+    const sorted = [...counts].sort(
+      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de")
+    );
+
+    const highest = Math.max(
+      1,
+      ...sorted.map(([, count]) => count)
+    );
+
+    const rows = sorted.map(([language, count]) => {
+      const row = document.createElement("li");
+      row.className = "github-language-row";
+
+      const label = document.createElement("span");
+      label.className = "github-language-name";
+      label.textContent = language;
+
+      const track = document.createElement("div");
+      track.className = "github-language-track";
+      track.setAttribute("aria-hidden", "true");
+
+      const fill = document.createElement("div");
+      fill.className = "github-language-fill";
+      fill.style.width =
+        `${Math.round((count / highest) * 100)}%`;
+
+      track.append(fill);
+
+      const value = document.createElement("strong");
+      value.textContent = String(count);
+      value.setAttribute(
+        "aria-label",
+        `${count} Repositories`
+      );
+
+      row.append(label, track, value);
+      return row;
+    });
+
+    ui.chart.replaceChildren(...rows);
+    ui.insights.hidden = repos.length === 0;
+  }
+
   function makeRepoCard(repo) {
     const article = document.createElement("article");
     article.className = "github-repo-card";
 
-    const heading = document.createElement("h4");
+    const title = document.createElement("h4");
     const link = document.createElement("a");
 
-    link.href = `https://github.com/${username}/${encodeURIComponent(repo.name)}`;
+    link.href =
+      `https://github.com/${username}/` +
+      encodeURIComponent(repo.name);
+
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = repo.name;
 
-    heading.append(link);
+    title.append(link);
 
     const description = document.createElement("p");
     description.textContent =
-      repo.description || "Keine Beschreibung auf GitHub hinterlegt.";
+      repo.description ||
+      "Keine Beschreibung auf GitHub hinterlegt.";
 
     const meta = document.createElement("p");
     meta.className = "github-meta";
@@ -146,78 +317,119 @@
     meta.textContent =
       `${repo.language || "Sprache unbekannt"} · ★ ${stars}`;
 
-    article.append(heading, description, meta);
+    article.append(title, description, meta);
     return article;
   }
 
-  async function loadGithub() {
+  // Sichtbare Karten seitenweise anzeigen
+  function showRepoPage() {
+    const totalPages = Math.max(
+      1,
+      Math.ceil(repositories.length / pageSize)
+    );
+
+    currentPage = Math.min(
+      Math.max(currentPage, 1),
+      totalPages
+    );
+
+    const start = (currentPage - 1) * pageSize;
+    const visible = repositories.slice(
+      start,
+      start + pageSize
+    );
+
+    ui.repos.replaceChildren(...visible.map(makeRepoCard));
+
+    ui.pagination.hidden = totalPages <= 1;
+    ui.previous.disabled = currentPage === 1;
+    ui.next.disabled = currentPage === totalPages;
+
+    ui.pageInfo.textContent =
+      `Seite ${currentPage} von ${totalPages}`;
+
+    ui.status.textContent = repositories.length
+      ? `${repositories.length} Repositories geladen${source}.`
+      : "Keine öffentlichen Repositories gefunden.";
+  }
+
+  async function loadGithub(force = false) {
+    if (loading) return;
+
+    loading = true;
     ui.status.textContent = "GitHub-Daten werden geladen …";
     ui.retry.hidden = true;
-    ui.summary.hidden = true;
-    ui.repos.replaceChildren();
+    ui.refresh.disabled = true;
 
     try {
-      const profile = await getJson(baseUrl);
-      const repositories = await getJson(
-        `${baseUrl}/repos?sort=updated&per_page=6&type=owner`
-      );
+      const cached = force ? null : readCache();
+      let profile;
+      let repos;
 
-      if (
-        !profile ||
-        typeof profile !== "object" ||
-        !Array.isArray(repositories)
-      ) {
-        throw new Error("GitHub hat unerwartete Daten geliefert.");
-      }
-
-      ui.name.textContent =
-        profile.name || profile.login || "GitHub-Profil";
-
-      ui.handle.textContent = `@${profile.login || username}`;
-
-      ui.count.textContent = Number.isFinite(profile.public_repos)
-        ? profile.public_repos
-        : "–";
-
-      ui.followers.textContent = Number.isFinite(profile.followers)
-        ? profile.followers
-        : "–";
-
-      ui.avatar.hidden = true;
-
-      if (typeof profile.avatar_url === "string") {
-        const url = new URL(profile.avatar_url);
+      if (cached) {
+        profile = cached.profile;
+        repos = cached.repositories;
+        source = " (aus Zwischenspeicher)";
+      } else {
+        [profile, repos] = await Promise.all([
+          getJson(apiUrl),
+          getAllRepositories(),
+        ]);
 
         if (
-          url.protocol === "https:" &&
-          url.hostname === "avatars.githubusercontent.com"
+          !profile ||
+          typeof profile !== "object" ||
+          !Array.isArray(repos)
         ) {
-          ui.avatar.src = url.href;
-          ui.avatar.hidden = false;
+          throw new Error(
+            "GitHub hat unerwartete Daten geliefert."
+          );
         }
+
+        writeCache(profile, repos);
+        source = " (frisch von GitHub)";
       }
 
-      ui.summary.hidden = false;
+      repositories = repos;
+      currentPage = 1;
 
-      const cards = repositories
-        .filter((repo) => repo && typeof repo.name === "string")
-        .map(makeRepoCard);
+      showProfile(profile);
+      showLanguageChart(repositories);
+      showRepoPage();
 
-      ui.repos.replaceChildren(...cards);
-
-      ui.status.textContent = cards.length
-        ? `${cards.length} öffentliche Repositories geladen.`
-        : "Keine öffentlichen Repositories gefunden.";
-
+      ui.refresh.hidden = false;
     } catch (error) {
       ui.status.textContent = error.name === "AbortError"
         ? "GitHub antwortet zu langsam. Bitte erneut versuchen."
-        : error.message || "Die GitHub-Daten konnten nicht geladen werden.";
+        : (
+          error.message ||
+          "GitHub-Daten konnten nicht geladen werden."
+        );
 
       ui.retry.hidden = false;
+    } finally {
+      loading = false;
+      ui.refresh.disabled = false;
     }
   }
 
-  ui.retry.addEventListener("click", loadGithub);
+  ui.previous.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      showRepoPage();
+    }
+  });
+
+  ui.next.addEventListener("click", () => {
+    if (currentPage * pageSize < repositories.length) {
+      currentPage++;
+      showRepoPage();
+    }
+  });
+
+  ui.retry.addEventListener("click", () => loadGithub(true));
+  ui.refresh.addEventListener("click", () => loadGithub(true));
+
   loadGithub();
 })();
+
