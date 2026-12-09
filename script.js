@@ -433,3 +433,175 @@
   loadGithub();
 })();
 
+/* AP09 – Kontaktformular: Validierung und echter POST-Versand */
+(() => {
+  "use strict";
+
+  const form = document.querySelector("#contact-form");
+  if (!form) return;
+
+  const fields = [
+    "contact-name",
+    "contact-email",
+    "contact-subject",
+    "contact-message"
+  ].map((id) => document.getElementById(id));
+
+  const status = document.querySelector("#contact-status");
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  if (fields.some((field) => !field) || !status || !submitButton) {
+    return;
+  }
+
+  let sending = false;
+
+  function validateField(field) {
+    const value = field.value.trim();
+
+    const limits = {
+      "contact-name": 2,
+      "contact-subject": 3,
+      "contact-message": 20
+    };
+
+    let error = "";
+
+    if (!value) {
+      error = "Bitte fülle dieses Pflichtfeld aus.";
+
+    } else if (
+      field.type === "email" &&
+      field.validity.typeMismatch
+    ) {
+      error = "Bitte gib eine gültige E-Mail-Adresse ein.";
+
+    } else if (value.length < (limits[field.id] || 1)) {
+      error = `Bitte gib mindestens ${limits[field.id]} Zeichen ein.`;
+
+    } else if (!field.validity.valid) {
+      error = "Bitte überprüfe deine Eingabe.";
+    }
+
+    document.getElementById(`${field.id}-error`).textContent = error;
+
+    if (error) {
+      field.setAttribute("aria-invalid", "true");
+    } else {
+      field.removeAttribute("aria-invalid");
+    }
+
+    return !error;
+  }
+
+  function setStatus(message, type = "") {
+    status.textContent = message;
+    status.className =
+      `contact-status${type ? ` is-${type}` : ""}`;
+  }
+
+  // Fehler nach Verlassen des Feldes anzeigen
+  for (const field of fields) {
+    field.addEventListener("blur", () => {
+      validateField(field);
+    });
+
+    field.addEventListener("input", () => {
+      if (field.hasAttribute("aria-invalid")) {
+        validateField(field);
+      }
+    });
+  }
+
+  // Native HTML-Validierung ergänzen
+  form.addEventListener("invalid", (event) => {
+    if (fields.includes(event.target)) {
+      validateField(event.target);
+    }
+  }, true);
+
+  // Formular über einen echten Dienst absenden
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (sending) return;
+
+    const invalidFields = fields.filter(
+      (field) => !validateField(field)
+    );
+
+    if (invalidFields.length) {
+      setStatus("Bitte korrigiere die markierten Felder.", "error");
+      invalidFields[0].focus();
+      return;
+    }
+
+    const endpoint = new URL(form.action);
+
+    if (
+      endpoint.protocol !== "https:" ||
+      endpoint.hostname !== "formspree.io" ||
+      endpoint.pathname.includes("DEINE_FORM_ID")
+    ) {
+      setStatus(
+        "Formular noch nicht eingerichtet: Bitte Formspree-ID eintragen.",
+        "error"
+      );
+      return;
+    }
+
+    sending = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Wird gesendet …";
+    setStatus("Nachricht wird übermittelt …");
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+          Accept: "application/json"
+        }
+      });
+
+      if (!response.ok) {
+        const message = response.status === 429
+          ? "Zu viele Anfragen. Bitte versuche es später erneut."
+          : `Versand nicht erfolgreich (HTTP ${response.status}). Bitte erneut versuchen.`;
+
+        throw new Error(message);
+      }
+
+      // Erfolg erst nach positiver Server-Antwort
+      form.reset();
+
+      for (const field of fields) {
+        field.removeAttribute("aria-invalid");
+
+        document.getElementById(
+          `${field.id}-error`
+        ).textContent = "";
+      }
+
+      setStatus(
+        "Danke! Der Formulardienst hat deine Nachricht angenommen.",
+        "success"
+      );
+
+    } catch (error) {
+      setStatus(
+        error instanceof TypeError
+          ? "Netzwerkfehler: Nachricht nicht übermittelt. Bitte erneut versuchen."
+          : error.message || "Versand fehlgeschlagen. Bitte erneut versuchen.",
+        "error"
+      );
+
+    } finally {
+      sending = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "Nachricht senden";
+    }
+  });
+})();
+
+
