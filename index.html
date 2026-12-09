@@ -10,8 +10,9 @@
 
   <title>Prithish Chandramoorthy | Web Engineering Portfolio</title>
   
-<link rel="stylesheet" href="style.css?v=8">
-<script src="script.js?v=8" defer></script>
+
+<link rel="stylesheet" href="style.css?v=9">
+<script src="script.js?v=9" defer></script>
 </head>
 
 <body>
@@ -425,19 +426,100 @@
 
 </section>
     
-    <!-- Kontakt -->
-    <section id="kontakt" class="contact">
-      <h2>Kontakt</h2>
 
-      <p>
-        Weitere Informationen zu meinen
-        Projekten findest du auf GitHub.
-      </p>
+<!-- AP9: Kontaktformular -->
+<section id="kontakt" class="contact" aria-labelledby="contact-title">
+  <p class="section-kicker">Zusammenarbeit & Austausch</p>
+  <h2 id="contact-title">Schreib mir eine Nachricht.</h2>
+  <p>
+    Du hast eine Frage zu meinen Projekten oder möchtest dich austauschen?
+    Ich freue mich über deine Nachricht.
+  </p>
 
-      <a href="https://github.com/prithish10">
-        Mein GitHub-Profil
+  <form id="contact-form" class="contact-form"
+        action="https://formspree.io/f/mzegdbok"
+        method="POST" accept-charset="UTF-8">
+
+    <div class="contact-fields">
+
+      <div class="contact-field">
+        <label for="contact-name">
+          Name <span aria-hidden="true">*</span>
+        </label>
+        <input id="contact-name" name="name" type="text"
+               autocomplete="name" minlength="2" maxlength="80"
+               placeholder="Dein Name" required
+               aria-describedby="contact-name-error">
+        <span id="contact-name-error" class="contact-error"
+              aria-live="polite"></span>
+      </div>
+
+      <div class="contact-field">
+        <label for="contact-email">
+          E-Mail <span aria-hidden="true">*</span>
+        </label>
+        <input id="contact-email" name="email" type="email"
+               autocomplete="email" maxlength="254"
+               placeholder="name@beispiel.ch" required
+               aria-describedby="contact-email-error">
+        <span id="contact-email-error" class="contact-error"
+              aria-live="polite"></span>
+      </div>
+
+      <div class="contact-field contact-wide">
+        <label for="contact-subject">
+          Betreff <span aria-hidden="true">*</span>
+        </label>
+        <input id="contact-subject" name="subject" type="text"
+               minlength="3" maxlength="100"
+               placeholder="Worum geht es?" required
+               aria-describedby="contact-subject-error">
+        <span id="contact-subject-error" class="contact-error"
+              aria-live="polite"></span>
+      </div>
+
+      <div class="contact-field contact-wide">
+        <label for="contact-message">
+          Nachricht <span aria-hidden="true">*</span>
+        </label>
+        <textarea id="contact-message" name="message" rows="6"
+                  minlength="20" maxlength="2000"
+                  placeholder="Deine Nachricht (mindestens 20 Zeichen)"
+                  required
+                  aria-describedby="contact-message-error"></textarea>
+        <span id="contact-message-error" class="contact-error"
+              aria-live="polite"></span>
+      </div>
+
+    </div>
+
+    <p class="contact-privacy">
+      * Pflichtfelder. Mit dem Absenden werden deine Angaben
+      zur Zustellung an Formspree übermittelt.
+      Bitte keine vertraulichen Informationen senden.
+      <a href="https://formspree.io/legal/privacy-policy/"
+         target="_blank" rel="noopener noreferrer">
+        Datenschutzhinweise von Formspree
       </a>
-    </section>
+    </p>
+
+    <button class="contact-submit" type="submit">
+      Nachricht senden
+    </button>
+
+    <p id="contact-status" class="contact-status"
+       role="status" aria-live="polite"></p>
+  </form>
+
+  <p class="contact-alternative">
+    Weitere Projekte findest du auf
+    <a href="https://github.com/prithish10"
+       target="_blank" rel="noopener noreferrer">
+      meinem GitHub-Profil
+    </a>.
+  </p>
+</section>
+
 
   </main>
   <!-- Fussbereich -->
