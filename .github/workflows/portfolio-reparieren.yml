@@ -1,0 +1,114 @@
+name: Portfolio-Layout wiederherstellen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-reparieren.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Gesamten Git-Verlauf laden
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Letzte intakte Portfolio-Version finden und wiederherstellen
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          files = ('index.html', 'style.css', 'script.js')
+
+          def git(*args):
+              return subprocess.run(
+                  ['git', *args], capture_output=True, text=True,
+                  check=True, encoding='utf-8'
+              ).stdout
+
+          def read_at(rev, path):
+              try:
+                  return git('show', f'{rev}:{path}')
+              except subprocess.CalledProcessError:
+                  return None
+
+          def coherent(h, css, js):
+              if not all((h, css, js)):
+                  return False
+              # Vorheriger vollstaendiger Aufbau mit originaler Navigation.
+              return all((
+                  '<main id="start">' in h,
+                  h.count('<main id="start">') == 1,
+                  h.count('</main>') == 1,
+                  '<section class="hero"' in h,
+                  'Prithish' in h and 'Chandramoorthy' in h,
+                  'class="site-header"' in h,
+                  'id="github"' in h,
+                  'id="contact-form"' in h,
+                  'id="project-search-input"' in h,
+                  'class="mobile-menu"' not in h,
+                  'id="github-language-reset"' not in h,
+                  '<header' not in css and '<!--' not in css,
+                  'mobile-menu' not in css,
+                  ':root' in css and '.hero' in css,
+                  'getAllRepositories' in js,
+                  'sessionStorage' in js,
+                  'formspree.io' in js,
+                  'mobile-menu' not in js,
+                  'activeLanguage' not in js,
+              ))
+
+          revisions = git('rev-list', '--first-parent', 'HEAD').splitlines()
+          chosen = None
+          for rev in revisions:
+              contents = [read_at(rev, path) for path in files]
+              if coherent(*contents):
+                  chosen = (rev, contents)
+                  break
+
+          if chosen is None:
+              raise SystemExit(
+                  'Keine vollstaendige, intakte Version in der Git-History gefunden. '
+                  'Es wurde nichts veraendert.'
+              )
+
+          rev, contents = chosen
+          for path, contents_text in zip(files, contents):
+              if path == 'index.html':
+                  # Browser-Cache fuer CSS und JS sicher aktualisieren.
+                  contents_text = re.sub(
+                      r'(href="style\.css\?v=)\d+(?=")',
+                      r'\g<1>13', contents_text
+                  )
+                  contents_text = re.sub(
+                      r'(src="script\.js\?v=)\d+(?=")',
+                      r'\g<1>13', contents_text
+                  )
+              Path(path).write_text(contents_text, encoding='utf-8')
+
+          print('Wiederherstellung aus Commit:', rev[:12])
+          print('Dateien: ' + ', '.join(files))
+          PY
+          git diff --check
+
+      - name: Reparatur committen
+        shell: bash
+        run: |
+          git add index.html style.css script.js
+          if git diff --cached --quiet; then
+            echo 'Bereits intakt; keine Aenderung notwendig.'
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'fix: restore stable portfolio layout and functionality'
+            git push origin HEAD:main
+          fi
