@@ -1057,34 +1057,3 @@ main > section {
   }
 }
 
-<!-- Kopfbereich und Navigation -->
-<header class="site-header">
-  <a href="#start" class="logo">Portfolio.</a>
-
-  <!-- Navigation für Desktop und Tablet -->
-  <nav aria-label="Hauptnavigation" class="desktop-nav">
-    <ul>
-      <li><a href="#ueber-mich">Über mich</a></li>
-      <li><a href="#projekte">Projekte</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#github">GitHub</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
-    </ul>
-  </nav>
-
-  <!-- Native Aufklappnavigation für Smartphones -->
-  <details class="mobile-menu">
-    <summary>☰ Menü</summary>
-
-    <nav aria-label="Mobile Hauptnavigation">
-      <ul>
-        <li><a href="#ueber-mich">Über mich</a></li>
-        <li><a href="#projekte">Projekte</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#github">GitHub</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
-      </ul>
-    </nav>
-  </details>
-</header>
-
