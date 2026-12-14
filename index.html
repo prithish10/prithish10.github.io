@@ -38,10 +38,26 @@
 </a>
 
 
-  <!-- Kopfbereich und Navigation -->
-  <header class="site-header">
-    <a href="#start" class="logo">Portfolio.</a>
-    <nav aria-label="Hauptnavigation">
+<!-- Kopfbereich und Navigation -->
+<header class="site-header">
+  <a href="#start" class="logo">Portfolio.</a>
+
+  <!-- Navigation für Desktop und Tablet -->
+  <nav aria-label="Hauptnavigation" class="desktop-nav">
+    <ul>
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#github">GitHub</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- Native Aufklappnavigation für Smartphones -->
+  <details class="mobile-menu">
+    <summary>☰ Menü</summary>
+
+    <nav aria-label="Mobile Hauptnavigation">
       <ul>
         <li><a href="#ueber-mich">Über mich</a></li>
         <li><a href="#projekte">Projekte</a></li>
@@ -50,29 +66,9 @@
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
     </nav>
-  </header>
+  </details>
+</header>
 
-  <main id="start">
-    
-    <!-- Startbereich -->
-    <section class="hero" aria-labelledby="hero-title">
-      <p>Digital Business & AI | BFH</p>
-
-      <h1 id="hero-title">
-        <span>Prithish</span>
-        <span>Chandramoorthy.</span>
-      </h1>
-      <p class="hero-role">Web Engineering · Digital Business &amp; AI</p>
-      <p>
-        Digitale Ideen, Webprojekte und Konzepte aus meinem Studium:
-        Hier zeige ich, wie ich Technik, Daten und
-        nutzerorientiertes Denken verbinde.
-      </p>
-
-      <a href="#projekte" class="button">
-        Projekte entdecken
-      </a>
-    </section>
 
     <!-- Über mich: persönliche Vorstellung und nachvollziehbare Studienschwerpunkte -->
     <section id="ueber-mich" class="about" aria-labelledby="about-title">
