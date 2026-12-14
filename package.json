@@ -1,0 +1,12 @@
+{
+  "name": "bfh-web-engineering-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated tests for my BFH Web Engineering portfolio",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
