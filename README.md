@@ -257,7 +257,30 @@ folgende Punkte berücksichtigt:
 - JavaScript-Konsole und externe Links
 - SEO-Metadaten und Core Web Vitals
 
-Die finale Qualitätssicherung erfolgt vor der Abgabe.
+### Automatisierte Tests mit Playwright
+
+Zur Qualitätssicherung verwende ich Playwright und GitHub Actions.
+
+Die automatisierten Tests überprüfen:
+
+- Responsivität bei 320, 375, 390, 768, 1024 und 1440 px
+- JavaScript-Projektsuche und Kategorienfilter
+- GitHub REST API und dynamische Statistik
+- Repository-Pagination und sessionStorage-Caching
+- Kontaktformularvalidierung mit simuliertem Versand
+- Tastaturbedienung und Skip-Link
+
+Die GitHub-API- und Formspree-Antworten werden für die Tests
+simuliert, damit die Ergebnisse reproduzierbar bleiben.
+
+**Testergebnis vom 14.12.2026: 5 von 5 Tests bestanden.**
+
+Zusätzlich wurde das Kontaktformular manuell mit einer
+echten Testnachricht geprüft. Die Nachricht wurde
+erfolgreich im Outlook-Postfach empfangen.
+
+Die Tests werden über GitHub Actions automatisch
+bei Änderungen am Branch `main` ausgeführt.
 
 ## 10. Studium und Autor
 
