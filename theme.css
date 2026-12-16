@@ -1,0 +1,170 @@
+/* AP15 – Dark & Light Mode */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #101916;
+  --surface: #192720;
+  --surface-soft: #23382d;
+  --text: #edf4ef;
+  --muted: #b5c9bd;
+  --accent: #86d4af;
+  --accent-hover: #b3ebce;
+  --accent-subtle: #294437;
+  --border: #364c40;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+/* Theme-Schalter */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-subtle);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle [hidden] {
+  display: none !important;
+}
+
+/* Dark Mode: Navigation */
+
+:root[data-theme="dark"] .site-header {
+  background: var(--bg);
+}
+
+/* Hero-Dekoration */
+
+:root[data-theme="dark"] .hero::before {
+  border-color: #426d57;
+  background: linear-gradient(
+    145deg, #294437, #182c22
+  );
+  box-shadow:
+    0 0 0 30px rgba(134, 212, 175, 0.04),
+    0 0 0 65px rgba(134, 212, 175, 0.025);
+}
+
+/* Kontrast für primäre Buttons */
+
+:root[data-theme="dark"] .button,
+:root[data-theme="dark"] .project-link-primary,
+:root[data-theme="dark"] .contact-submit,
+:root[data-theme="dark"] .github-retry,
+:root[data-theme="dark"] .filter-button.is-active {
+  background: #86d4af;
+  border-color: #86d4af;
+  color: #10251a;
+}
+
+:root[data-theme="dark"] .button:hover,
+:root[data-theme="dark"] .project-link-primary:hover,
+:root[data-theme="dark"] .contact-submit:hover,
+:root[data-theme="dark"] .github-retry:hover {
+  background: #b3ebce;
+  color: #10251a;
+}
+
+/* Skill- und Projekt-Tags */
+
+:root[data-theme="dark"] .project-tags li,
+:root[data-theme="dark"] .skills .skill-list li {
+  background: var(--surface-soft);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* Formulare */
+
+:root[data-theme="dark"] .contact-field input,
+:root[data-theme="dark"] .contact-field textarea,
+:root[data-theme="dark"] .project-search input {
+  background: var(--surface);
+  border-color: #648674;
+  color: var(--text);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #a2b8aa;
+}
+
+:root[data-theme="dark"] .contact-error,
+:root[data-theme="dark"] .contact-status.is-error {
+  color: #ffadad;
+}
+
+:root[data-theme="dark"] .contact-field
+  [aria-invalid="true"] {
+  border-color: #ffadad;
+}
+
+:root[data-theme="dark"] .contact-status.is-success {
+  color: var(--accent);
+}
+
+/* Filter und weitere Bedienelemente */
+
+:root[data-theme="dark"] .filter-button:not(.is-active),
+:root[data-theme="dark"] .filter-reset {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* Terminal bleibt in beiden Modi dunkel */
+
+.dev-terminal {
+  color-scheme: dark;
+}
+
+.dev-terminal-output {
+  scrollbar-width: thin;
+  scrollbar-color: #648674 #101916;
+}
+
+/* Mobile Darstellung */
+
+@media (max-width: 760px) {
+  .site-header .theme-toggle {
+    min-width: 44px;
+    padding: 0.6rem;
+    margin-left: auto;
+  }
+
+  .theme-toggle .theme-label {
+    display: none;
+  }
+}
