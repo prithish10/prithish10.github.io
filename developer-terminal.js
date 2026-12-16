@@ -210,7 +210,7 @@
           "VERFÜGBARE BEFEHLE",
           "",
           "about          Persönliches Profil",
-          "whoami         Name und Studium",
+          "whoami         Prithish Chandramoorthy",
           "projects       Meine Projekte",
           "skills         Technologien",
           "github         GitHub-Daten",
