@@ -32,6 +32,9 @@
 
   <link rel="stylesheet" href="mobile-nav.css?v=1">
   <script src="mobile-nav.js?v=1" defer></script>
+  <!-- AP13: Developer Terminal -->
+  <link rel="stylesheet" href="developer-terminal.css?v=1">
+  <script src="developer-terminal.js?v=1" defer></script>
 </head>
 
 <body>  
@@ -74,6 +77,13 @@
       <a href="#projekte" class="button">
         Projekte entdecken
       </a>
+  <button type="button"
+          id="dev-terminal-open"
+          class="dev-terminal-trigger"
+          aria-haspopup="dialog">
+    <span aria-hidden="true">&gt;_</span>
+    Developer Mode
+  </button>
     </section>
 
     <!-- Über mich: persönliche Vorstellung und nachvollziehbare Studienschwerpunkte -->
@@ -551,5 +561,86 @@
     <p>© 2026 Prithish Chandramoorthy · Web Engineering Portfolio</p>
   </footer>
 
+<!-- AP13: Interactive Developer Terminal -->
+<dialog id="dev-terminal"
+        class="dev-terminal"
+        aria-labelledby="dev-terminal-title">
+
+  <div class="dev-terminal-header">
+
+    <div class="dev-terminal-dots" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <h2 id="dev-terminal-title"
+        class="dev-terminal-title">
+      prithish@portfolio ~
+    </h2>
+
+    <button type="button"
+            id="dev-terminal-close"
+            class="dev-terminal-close"
+            aria-label="Terminal schliessen">
+      &times;
+    </button>
+
+  </div>
+
+  <div class="dev-terminal-body">
+
+    <div id="dev-terminal-output"
+         class="dev-terminal-output"
+         role="log"
+         aria-live="polite"
+         aria-label="Terminal-Ausgabe">
+    </div>
+
+    <form id="dev-terminal-form"
+          class="dev-terminal-form">
+
+      <span class="dev-terminal-prompt"
+            aria-hidden="true">$</span>
+
+      <input id="dev-terminal-input"
+             class="dev-terminal-input"
+             type="text"
+             aria-label="Terminal-Befehl"
+             placeholder="Befehl eingeben ..."
+             autocomplete="off"
+             autocapitalize="off"
+             spellcheck="false"
+             maxlength="100">
+
+      <button type="submit"
+              class="dev-terminal-run">
+        Run
+      </button>
+
+    </form>
+
+    <div class="dev-terminal-shortcuts"
+         role="group"
+         aria-label="Schnellbefehle">
+
+      <button type="button" data-command="help">help</button>
+      <button type="button" data-command="about">about</button>
+      <button type="button" data-command="projects">projects</button>
+      <button type="button" data-command="skills">skills</button>
+      <button type="button" data-command="github">github</button>
+      <button type="button" data-command="contact">contact</button>
+      <button type="button" data-command="clear">clear</button>
+
+    </div>
+
+    <p class="dev-terminal-hint">
+      ENTER: Ausführen · ↑ ↓: Befehlsverlauf · ESC: Schliessen
+    </p>
+
+  </div>
+
+</dialog>
+  
 </body>
 </html>
