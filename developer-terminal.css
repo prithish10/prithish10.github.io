@@ -1,0 +1,203 @@
+/* AP13 – Interactive Developer Terminal */
+
+.dev-terminal-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.75rem 1.15rem;
+  margin-top: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dev-terminal-trigger:hover {
+  opacity: 0.75;
+}
+
+.dev-terminal-trigger:focus-visible,
+.dev-terminal button:focus-visible,
+.dev-terminal input:focus-visible {
+  outline: 2px solid #74dca0;
+  outline-offset: 4px;
+}
+
+.dev-terminal {
+  box-sizing: border-box;
+  width: min(760px, calc(100% - 24px));
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid #36473f;
+  border-radius: 16px;
+  background: #101916;
+  color: #e0ece5;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  font-family: Consolas, Monaco, monospace;
+  overflow: auto;
+}
+
+.dev-terminal::backdrop {
+  background: rgba(8, 18, 14, 0.7);
+}
+
+.dev-terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #1d2a24;
+  border-bottom: 1px solid #36473f;
+}
+
+.dev-terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dev-terminal-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef6464;
+}
+
+.dev-terminal-dots span:nth-child(2) {
+  background: #e8be54;
+}
+
+.dev-terminal-dots span:nth-child(3) {
+  background: #54bf79;
+}
+
+.dev-terminal-title {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #d0ddd5;
+}
+
+.dev-terminal-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #e0ece5;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.dev-terminal-body {
+  padding: 20px;
+}
+
+.dev-terminal-output {
+  height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.dev-terminal-line {
+  margin: 0 0 10px;
+}
+
+.dev-terminal-command {
+  color: #74dca0;
+  font-weight: 600;
+}
+
+.dev-terminal-error {
+  color: #ffacac;
+}
+
+.dev-terminal-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px 0;
+  border-top: 1px solid #36473f;
+}
+
+.dev-terminal-prompt {
+  color: #74dca0;
+}
+
+.dev-terminal-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #36473f;
+  border-radius: 6px;
+  background: #17231d;
+  color: #e0ece5;
+  font: inherit;
+  font-size: 16px;
+}
+
+.dev-terminal-run,
+.dev-terminal-shortcuts button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #40574a;
+  border-radius: 6px;
+  background: #1b2b22;
+  color: #a6edbf;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dev-terminal-run:hover,
+.dev-terminal-shortcuts button:hover {
+  background: #30483a;
+}
+
+.dev-terminal-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dev-terminal-shortcuts button {
+  font-size: 0.8rem;
+}
+
+.dev-terminal-hint {
+  margin-top: 16px;
+  color: #aabfb3;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .dev-terminal-header {
+    padding: 8px 12px;
+  }
+
+  .dev-terminal-body {
+    padding: 14px;
+  }
+
+  .dev-terminal-title {
+    font-size: 0.7rem;
+  }
+
+  .dev-terminal-output {
+    height: 240px;
+    font-size: 0.8rem;
+  }
+
+  .dev-terminal-form {
+    gap: 6px;
+  }
+}
