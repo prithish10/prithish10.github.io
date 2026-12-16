@@ -20,7 +20,12 @@
     "skills", "github", "contact",
     "open projects", "open skills",
     "open github", "open werkspot",
-    "clear", "exit"
+    "clear", "exit",
+    "dark", "light", "theme",
+    "repos", "languages", "history",
+    "status", "education",
+    "copy github", "copy portfolio",
+    "fullscreen", "date", "version"
   ];
 
   let history = [];
@@ -84,7 +89,7 @@
   }
 
   function welcome() {
-    print("PRITHISH.CH | DEVELOPER TERMINAL v1.0", "command");
+    print("PRITHISH | DEVELOPER TERMINAL v2.0", "command");
     print("Willkommen in meinem interaktiven Portfolio.");
     print("Tippe help, um alle Befehle zu entdecken.");
   }
@@ -188,6 +193,138 @@
     }
   }
 
+  
+  // AP14 – Repository-Daten mit Caching und Pagination
+  let terminalRepoCache = null;
+  let terminalRepoCacheTime = 0;
+
+  async function loadTerminalRepos() {
+    const cacheDuration = 10 * 60 * 1000;
+
+    if (
+      terminalRepoCache &&
+      Date.now() - terminalRepoCacheTime < cacheDuration
+    ) {
+      return terminalRepoCache;
+    }
+
+    const controller = new AbortController();
+    const timeout = setTimeout(
+      () => controller.abort(), 10000
+    );
+
+    const repositories = [];
+
+    try {
+      for (let page = 1; page <= 5; page++) {
+        const response = await fetch(
+          "https://api.github.com/users/prithish10/repos" +
+          `?per_page=100&page=${page}&sort=updated`,
+          {
+            headers: {
+              Accept: "application/vnd.github+json"
+            },
+            signal: controller.signal
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+          throw new Error("Ungültige API-Antwort");
+        }
+
+        repositories.push(...data);
+
+        if (data.length < 100) break;
+      }
+
+      terminalRepoCache = repositories;
+      terminalRepoCacheTime = Date.now();
+
+      return repositories;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  // Repositories anzeigen oder Sprachen auswerten
+  async function showRepositoryData(mode) {
+    print("GitHub-Daten werden geladen ...");
+
+    try {
+      const repos = await loadTerminalRepos();
+
+      if (!repos.length) {
+        print("Keine öffentlichen Repositories gefunden.");
+        return;
+      }
+
+      if (mode === "repos") {
+        print([
+          "GITHUB REPOSITORIES",
+          `Geladene Repositories: ${repos.length}`,
+          "",
+          ...repos.slice(0, 10).map((repo, index) =>
+            `${index + 1}. ${repo.name}` +
+            ` | ${repo.language || "Nicht angegeben"}`
+          )
+        ].join("\n"));
+
+        return;
+      }
+
+      const languages = new Map();
+
+      repos.forEach(repo => {
+        if (repo.language) {
+          languages.set(
+            repo.language,
+            (languages.get(repo.language) || 0) + 1
+          );
+        }
+      });
+
+      const sorted = [...languages.entries()]
+        .sort((a, b) => b[1] - a[1]);
+
+      print([
+        "PROGRAMMIERSPRACHEN",
+        "Anzahl Repositories je Hauptsprache:",
+        "",
+        ...sorted.map(([language, count]) =>
+          `${language.padEnd(15)} ` +
+          "█".repeat(Math.min(count, 20)) +
+          ` ${count}`
+        ),
+        "",
+        "Datenquelle: GitHub REST API"
+      ].join("\n"));
+
+    } catch {
+      print(
+        "GitHub-Daten konnten nicht geladen werden.",
+        "error"
+      );
+    }
+  }
+
+  // Links sicher in die Zwischenablage kopieren
+  async function copyLink(url) {
+    try {
+      await navigator.clipboard.writeText(url);
+      print("Link erfolgreich kopiert:");
+      print(url);
+    } catch {
+      print("Kopieren nicht verfügbar. Hier ist der Link:");
+      print(url);
+    }
+  }
+
   // Zentrale Befehlsverarbeitung
   async function execute(rawCommand) {
     if (busy) return;
@@ -207,22 +344,46 @@
     switch (command) {
       case "help":
         print([
-          "VERFÜGBARE BEFEHLE",
+          "DEVELOPER TERMINAL – COMMANDS",
           "",
+          "── PROFIL ──────────────────",
           "about          Persönliches Profil",
           "whoami         Prithish Chandramoorthy",
+          "               Digital Business & AI",
+          "education      Studium und Ausbildung",
           "projects       Meine Projekte",
           "skills         Technologien",
-          "github         GitHub-Daten",
-          "contact        Kontaktbereich öffnen",
+          "",
+          "── LIVE-DATEN ──────────────",
+          "github         GitHub-Profil",
+          "repos          GitHub-Repositories",
+          "languages      Programmiersprachen",
+          "status         Verbindungsstatus",
+          "date           Datum und Uhrzeit",
+          "",
+          "── NAVIGATION ─────────────",
+          "contact        Kontakt öffnen",
           "open projects  Projektgalerie öffnen",
-          "open skills    Skills-Bereich öffnen",
+          "open skills    Skills öffnen",
           "open github    GitHub-Bereich öffnen",
           "open werkspot  WerkSpot starten",
-          "clear          Terminal leeren",
+          "",
+          "── EINSTELLUNGEN ──────────",
+          "dark           Dark Mode aktivieren",
+          "light          Light Mode aktivieren",
+          "theme          Aktuelles Design",
+          "fullscreen     Vollbild umschalten",
+          "copy github    GitHub-Link kopieren",
+          "copy portfolio Portfolio-Link kopieren",
+          "",
+          "── TERMINAL ────────────────",
+          "history        Befehlsverlauf",
+          "version        Terminal-Version",
+          "clear          Ausgabe leeren",
           "exit           Terminal schliessen"
         ].join("\n"));
         break;
+
 
       case "about":
       case "whoami":
@@ -297,6 +458,124 @@
           "_blank",
           "noopener,noreferrer"
         );
+        break;
+
+        
+      case "dark":
+      case "light":
+        if (window.PortfolioTheme) {
+          window.PortfolioTheme.set(command);
+          print(`${command.toUpperCase()} MODE AKTIVIERT.`);
+        } else {
+          print("Theme-Modul noch nicht verfügbar.", "error");
+        }
+        break;
+
+      case "theme":
+        print(
+          "Aktuelles Design: " +
+          (document.documentElement.dataset.theme || "light")
+        );
+        break;
+
+      case "repos":
+      case "languages":
+        busy = true;
+        input.disabled = true;
+
+        try {
+          await showRepositoryData(command);
+        } finally {
+          busy = false;
+          input.disabled = false;
+          if (dialog.open) input.focus();
+        }
+        break;
+
+      case "history":
+        print([
+          "BEFEHLSVERLAUF",
+          "",
+          ...history.map((entry, index) =>
+            `${index + 1}. ${entry}`
+          )
+        ].join("\n"));
+        break;
+
+      case "status":
+        print([
+          "SYSTEM STATUS",
+          "",
+          "Terminal: Operational",
+          "Verbindung: " +
+            (navigator.onLine ? "Online" : "Offline"),
+          "Hosting: GitHub Pages",
+          "HTTPS: " +
+            (location.protocol === "https:"
+              ? "Aktiv"
+              : "Nicht aktiv"),
+          "Design: " +
+            (document.documentElement.dataset.theme || "light")
+        ].join("\n"));
+        break;
+
+      case "education":
+        print([
+          "AUSBILDUNG",
+          "",
+          "Prithish Chandramoorthy",
+          "Berner Fachhochschule (BFH)",
+          "Studiengang: Digital Business & AI",
+          "Studienbeginn: 2025"
+        ].join("\n"));
+        break;
+
+      case "copy github":
+        await copyLink(
+          "https://github.com/prithish10"
+        );
+        break;
+
+      case "copy portfolio":
+        await copyLink(
+          "https://prithish10.github.io/"
+        );
+        break;
+
+      case "fullscreen":
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+            print("Vollbildmodus deaktiviert.");
+          } else {
+            await document.documentElement.requestFullscreen();
+            print("Vollbildmodus aktiviert.");
+          }
+        } catch {
+          print(
+            "Vollbild wird von diesem Browser nicht unterstützt.",
+            "error"
+          );
+        }
+        break;
+
+      case "date":
+        print(
+          new Date().toLocaleString("de-CH", {
+            dateStyle: "full",
+            timeStyle: "medium"
+          })
+        );
+        break;
+
+      case "version":
+        print([
+          "PRITHISH DEVELOPER TERMINAL",
+          "Version: 2.0",
+          "HTML5 | CSS3 | Vanilla JavaScript",
+          "REST API | Web Storage | Clipboard API",
+          "Developed for BFH Web Engineering"
+        ].join("\n"));
         break;
 
       case "clear":
