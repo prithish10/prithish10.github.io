@@ -1,3 +1,4 @@
+
 # Prithish Chandramoorthy – Web Engineering Portfolio
 
 Persönliches Web-Engineering-Portfolio im Rahmen des Studiengangs
@@ -28,6 +29,7 @@ Schwerpunkte der Umsetzung:
 - Verarbeitung und Visualisierung dynamischer Informationen
 - Benutzerfreundlichkeit, Validierung und Fehlerbehandlung
 - Veröffentlichung und Versionsverwaltung mit GitHub
+- Automatisierte Qualitätssicherung mit Playwright und GitHub Actions
 
 ## 2. Verwendete Technologien
 
@@ -41,20 +43,32 @@ Schwerpunkte der Umsetzung:
 | GitHub REST API | Öffentliche Profil- und Repository-Daten |
 | sessionStorage | Temporäres Caching der GitHub-Daten |
 | Formspree | Externer Empfänger für Kontaktformular-Nachrichten |
+| Playwright | Automatisierte Browser- und Funktionstests |
+| GitHub Actions | Automatische Ausführung der Qualitätstests |
 | Git und GitHub | Versionsverwaltung und Commit-History |
 | GitHub Pages | Öffentliches Hosting und Deployment |
 
-Die Website verwendet kein Frontend-Framework.
+Die Website verwendet kein Frontend-Framework. Die eigentliche Website benötigt
+keinen Build-Prozess; Node.js wird nur für die automatisierten Tests verwendet.
 
 ## 3. Umgesetzte Funktionen
 
-### Responsive Design
+### Responsive Design und mobile Navigation
 
 - Eigenständiges Farbkonzept mit Waldgrün und Off-White
 - Flexible Layouts mit CSS Grid und Flexbox
 - Media Queries für verschiedene Bildschirmgrössen
 - Angepasste Navigation und Projektkarten
-- Tastaturbedienbare Navigation und Formularfelder
+- Eigenes Hamburger-Menü bei einer Bildschirmbreite bis 760 px
+- Auf- und Zuklappen des Menüs per Schaltfläche mit `aria-expanded`
+- Automatisches Schliessen bei Auswahl eines Navigationslinks, bei Escape,
+  bei einem Klick ausserhalb des Menüs oder beim Wechsel zur Desktopbreite
+- Unveränderte, sichtbare Desktop-Navigation oberhalb von 760 px
+- Tastaturbedienbare Navigation, Skip-Link und Formularfelder
+
+Die mobile Navigation ist in `mobile-nav.css` und `mobile-nav.js`
+separat umgesetzt. Dadurch bleiben die ursprüngliche Seitenstruktur,
+der Hero-Bereich und die weiteren Funktionen unabhängig von dieser Erweiterung.
 
 ### Projektübersicht
 
@@ -87,7 +101,7 @@ Angezeigt werden:
 
 ### Caching und Pagination
 
-- API-Antworten werden bis zu zehn Minuten im sessionStorage
+- API-Antworten werden bis zu zehn Minuten im `sessionStorage`
   des Browser-Tabs zwischengespeichert.
 - GitHub-Repositories werden über paginierte API-Anfragen geladen.
 - Die Anzeige unterstützt Vorwärts- und Rückwärtsnavigation.
@@ -113,8 +127,9 @@ Das Kontaktformular verfügt über:
 - Rückmeldungen bei erfolgreicher oder fehlgeschlagener Übermittlung
 - Schutz vor mehrfachen Klicks während des Versands
 
-Die Zustellung der Nachrichten hängt von der korrekten
-Einrichtung des externen Formularanbieters ab.
+Der echte Versand wurde zusätzlich manuell überprüft: Eine Testnachricht
+wurde erfolgreich im Outlook-Postfach empfangen. Die weitere Verfügbarkeit
+hängt vom externen Formularanbieter ab.
 
 ## 4. Vorgestellte Projekte
 
@@ -157,31 +172,42 @@ Prozessmodellierung, UML-Diagramme und Zusammenarbeit.
 
 ```text
 prithish10.github.io/
+├── .github/
+│   └── workflows/
+│       └── portfolio-tests.yml      # Automatisierte Qualitätstests
+├── tests/
+│   ├── portfolio.spec.cjs           # Fünf Funktionstests
+│   └── mobile-navigation.spec.cjs   # Zwei Navigationstests
 ├── index.html
 ├── style.css
 ├── script.js
+├── mobile-nav.css
+├── mobile-nav.js
 ├── werkspot.svg
 ├── studyshift.svg
 ├── lost-found.svg
+├── playwright.config.cjs
+├── package.json
 └── README.md
 ```
 
-**index.html:** Struktur, Navigation, Projekte, Skills,
-GitHub-Bereich und Kontaktformular.
+**Hinweis:** Die Übersicht konzentriert sich auf die für Website und Tests
+wesentlichen Dateien. Im Repository können zusätzlich Hilfs- und Workflow-Dateien liegen.
 
-**style.css:** Designsystem, Layout, Responsivität und
-visuelle Zustände.
-
-**script.js:** Projektsuche, GitHub-API-Integration,
-Caching, Pagination, Visualisierung und Formularvalidierung.
-
-**SVG-Dateien:** Illustrationen für die drei Projektkarten.
-
-**README.md:** Dokumentation der Website und ihrer Umsetzung.
+- **index.html:** Struktur, Navigation, Projekte, Skills, GitHub-Bereich und Kontaktformular.
+- **style.css:** Designsystem, Layout, Responsivität und visuelle Zustände.
+- **script.js:** Projektsuche, GitHub-API-Integration, Caching, Pagination,
+  Visualisierung und Formularvalidierung.
+- **mobile-nav.css / mobile-nav.js:** Responsives Hamburger-Menü und dessen Bedienung.
+- **SVG-Dateien:** Illustrationen für die drei Projektkarten.
+- **tests/:** Reproduzierbare Browser- und Funktionstests mit Playwright.
+- **playwright.config.cjs:** Testkonfiguration und lokaler Webserver.
+- **.github/workflows/portfolio-tests.yml:** Automatischer Testlauf über GitHub Actions.
+- **README.md:** Dokumentation der Website und ihrer Umsetzung.
 
 ## 6. Lokal ausführen
 
-Das Projekt benötigt keinen Build-Prozess.
+Das Projekt benötigt zum Anzeigen der Website keinen Build-Prozess.
 
 Repository klonen:
 
@@ -195,8 +221,7 @@ In das Projektverzeichnis wechseln:
 cd prithish10.github.io
 ```
 
-Optional einen lokalen Webserver starten,
-beispielsweise mit Python:
+Optional einen lokalen Webserver starten, beispielsweise mit Python:
 
 ```bash
 python -m http.server 8000
@@ -209,6 +234,20 @@ http://localhost:8000/
 Für die GitHub-Daten und den Kontaktversand
 ist eine Internetverbindung erforderlich.
 
+### Automatisierte Tests lokal ausführen
+
+Node.js muss für die Tests installiert sein. Im Projektverzeichnis:
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+Playwright startet gemäss `playwright.config.cjs` für die Testausführung
+einen lokalen Python-Webserver auf Port 4173. Dafür muss auch Python 3
+verfügbar sein.
+
 ## 7. Veröffentlichung
 
 Die Website wird über GitHub Pages bereitgestellt.
@@ -219,8 +258,9 @@ Das Repository verwendet den Branch `main`.
 Nach der Veröffentlichung ist die aktuelle Version unter
 https://prithish10.github.io/ erreichbar.
 
-Der Deployment-Status kann unter
-GitHub → Actions überprüft werden.
+Der Deployment- und Teststatus kann unter
+[GitHub Actions](https://github.com/prithish10/prithish10.github.io/actions)
+überprüft werden.
 
 ## 8. Sicherheit und Datenschutz
 
@@ -244,43 +284,46 @@ Daher kommen Caching und Fehlerbehandlung zum Einsatz.
 
 ## 9. Qualitätssicherung
 
-Für die abschliessende Prüfung werden insbesondere
-folgende Punkte berücksichtigt:
-
-- Erreichbarkeit über GitHub Pages
-- Responsivität auf verschiedenen Bildschirmgrössen
-- Funktion von Navigation und Projektfiltern
-- GitHub-API, Caching und Pagination
-- Darstellung des Sprachdiagramms
-- Formularvalidierung und tatsächlicher Nachrichtenempfang
-- Tastaturbedienung und sichtbare Fokuszustände
-- JavaScript-Konsole und externe Links
-- SEO-Metadaten und Core Web Vitals
-
 ### Automatisierte Tests mit Playwright
 
-Zur Qualitätssicherung verwende ich Playwright und GitHub Actions.
+Die Website wird mit Playwright im Chromium-Browser getestet.
+GitHub Actions führt die Tests bei Änderungen am Branch `main`
+sowie auf manuellen Aufruf aus.
 
-Die automatisierten Tests überprüfen:
+Die sieben automatisierten Tests decken folgende Bereiche ab:
 
-- Responsivität bei 320, 375, 390, 768, 1024 und 1440 px
-- JavaScript-Projektsuche und Kategorienfilter
-- GitHub REST API und dynamische Statistik
-- Repository-Pagination und sessionStorage-Caching
-- Kontaktformularvalidierung mit simuliertem Versand
-- Tastaturbedienung und Skip-Link
+| Nr. | Testfall | Prüfung |
+|---:|---|---|
+| 1 | Responsivität | Kein horizontaler Überlauf bei 320, 375, 390, 768, 1024 und 1440 px |
+| 2 | Projektsuche | Suchfunktion, Kategorienfilter und Zurücksetzen |
+| 3 | GitHub-Daten | API-Verarbeitung, Sprachdiagramm, Pagination und Cache |
+| 4 | Kontaktformular | Pflichtfeldprüfung, simulierter Versand und Rückmeldung |
+| 5 | Tastaturbedienung | Skip-Link ist per Tastatur erreichbar |
+| 6 | Hamburger-Menü | Mobile Darstellung, Öffnen, Schliessen, Links und Escape |
+| 7 | Desktop-Navigation | Ursprüngliche Navigation und Hero bleiben sichtbar |
 
-Die GitHub-API- und Formspree-Antworten werden für die Tests
-simuliert, damit die Ergebnisse reproduzierbar bleiben.
+**Bestätigtes Ergebnis am 16.12.2026: 7 von 7 Tests bestanden (3,4 Sekunden).**
 
-**Testergebnis vom 14.12.2026: 5 von 5 Tests bestanden.**
+GitHub-API- und Formspree-Antworten werden in den betreffenden Tests
+simuliert (Mocking), damit die Tests reproduzierbar sind und keine
+Nachrichten versenden oder GitHub-API-Limits verbrauchen.
 
-Zusätzlich wurde das Kontaktformular manuell mit einer
-echten Testnachricht geprüft. Die Nachricht wurde
-erfolgreich im Outlook-Postfach empfangen.
+Die automatisierten Tests ersetzen keine vollständige manuelle
+Abnahme der veröffentlichten Website.
 
-Die Tests werden über GitHub Actions automatisch
-bei Änderungen am Branch `main` ausgeführt.
+### Manuelle Funktionsprüfung
+
+Zusätzlich wurden folgende Prüfungen durchgeführt beziehungsweise
+im Abschlusscheck berücksichtigt:
+
+- Öffentliche Erreichbarkeit über GitHub Pages
+- Darstellung auf Smartphone, Tablet und Desktop
+- Bedienung der mobilen Navigation und Projektfilter
+- Dynamische GitHub-Daten, Caching, Pagination und Sprachdiagramm
+- Tatsächlicher Versand einer Testnachricht über Formspree:
+  **erfolgreicher Empfang im Outlook-Postfach bestätigt**
+- Tastaturbedienung und sichtbare Fokuszustände
+- Kontrolle von Browser-Konsole, Projektlinks und SEO-Metadaten
 
 ## 10. Studium und Autor
 
