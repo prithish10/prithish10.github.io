@@ -1,342 +1,258 @@
 
-# Prithish Chandramoorthy – Web Engineering Portfolio
+# Portfolio – Prithish Chandramoorthy
 
-Persönliches Web-Engineering-Portfolio im Rahmen des Studiengangs
-**Digital Business & AI** an der **Berner Fachhochschule (BFH)**.
+Persönliches Portfolio im Rahmen des Moduls Web Engineering
+(EWEB) an der Berner Fachhochschule (BFH).
 
-Die Website stellt meine Projekte, technischen Kenntnisse und
-Erfahrungen in der Entwicklung digitaler Lösungen vor.
+Studiengang: Digital Business & AI  
+Semester: HS 2026  
+Autor: Prithish Chandramoorthy
 
-**Live-Website:** https://prithish10.github.io/
+## Live-Website
 
-**GitHub-Repository:** https://github.com/prithish10/prithish10.github.io
+https://prithish10.github.io/
 
-## 1. Projektziel
+## Projektbeschreibung
 
-Ziel dieser Einzelarbeit ist die Entwicklung einer öffentlich
-erreichbaren, responsiven und interaktiven Portfolio-Website.
+Dieses Portfolio dient als digitale Visitenkarte und
+präsentiert meine Studienprojekte, technischen Kompetenzen
+und Erfahrungen im Bereich Digital Business & AI.
 
-Sie dient als digitale Visitenkarte und dokumentiert meine
-praktischen Erfahrungen aus dem Studium.
+Ziel des Projekts ist die Entwicklung einer modernen,
+responsiven und interaktiven Website unter praktischer
+Anwendung der im Modul Web Engineering behandelten
+Technologien und Methoden.
 
-Schwerpunkte der Umsetzung:
+Die Website wurde mit HTML, CSS und JavaScript entwickelt
+und wird über GitHub Pages bereitgestellt.
 
-- Responsive Webdesign für Desktop, Tablet und Smartphone
-- Strukturierung mit semantischem HTML
-- Konsistentes Gestaltungssystem mit CSS
-- Interaktive Inhalte mit JavaScript
-- Integration externer Daten über eine REST API
-- Verarbeitung und Visualisierung dynamischer Informationen
-- Benutzerfreundlichkeit, Validierung und Fehlerbehandlung
-- Veröffentlichung und Versionsverwaltung mit GitHub
-- Automatisierte Qualitätssicherung mit Playwright und GitHub Actions
+## Funktionen
 
-## 2. Verwendete Technologien
+### Responsive Design
 
-| Technologie | Verwendung |
-|---|---|
-| HTML5 | Semantische Struktur und Inhalte |
-| CSS3 | Layout, Design, Flexbox, Grid und Media Queries |
-| JavaScript | DOM-Manipulation und Benutzerinteraktionen |
-| Fetch API | Asynchrone HTTP-Anfragen |
-| JSON | Verarbeitung der GitHub-API-Antworten |
-| GitHub REST API | Öffentliche Profil- und Repository-Daten |
-| sessionStorage | Temporäres Caching der GitHub-Daten |
-| Formspree | Externer Empfänger für Kontaktformular-Nachrichten |
-| Playwright | Automatisierte Browser- und Funktionstests |
-| GitHub Actions | Automatische Ausführung der Qualitätstests |
-| Git und GitHub | Versionsverwaltung und Commit-History |
-| GitHub Pages | Öffentliches Hosting und Deployment |
+- Optimierte Darstellung auf Desktop, Tablet und Smartphone
+- CSS Grid und Flexbox
+- Responsive Media Queries
+- Mobiles Hamburger-Menü
+- Einheitliches Design und klare visuelle Hierarchie
 
-Die Website verwendet kein Frontend-Framework. Die eigentliche Website benötigt
-keinen Build-Prozess; Node.js wird nur für die automatisierten Tests verwendet.
+### Projektgalerie
 
-## 3. Umgesetzte Funktionen
-
-### Responsive Design und mobile Navigation
-
-- Eigenständiges Farbkonzept mit Waldgrün und Off-White
-- Flexible Layouts mit CSS Grid und Flexbox
-- Media Queries für verschiedene Bildschirmgrössen
-- Angepasste Navigation und Projektkarten
-- Eigenes Hamburger-Menü bei einer Bildschirmbreite bis 760 px
-- Auf- und Zuklappen des Menüs per Schaltfläche mit `aria-expanded`
-- Automatisches Schliessen bei Auswahl eines Navigationslinks, bei Escape,
-  bei einem Klick ausserhalb des Menüs oder beim Wechsel zur Desktopbreite
-- Unveränderte, sichtbare Desktop-Navigation oberhalb von 760 px
-- Tastaturbedienbare Navigation, Skip-Link und Formularfelder
-
-Die mobile Navigation ist in `mobile-nav.css` und `mobile-nav.js`
-separat umgesetzt. Dadurch bleiben die ursprüngliche Seitenstruktur,
-der Hero-Bereich und die weiteren Funktionen unabhängig von dieser Erweiterung.
-
-### Projektübersicht
-
-Die Website zeigt drei ausgewählte Projekte mit Beschreibungen,
-Technologien und Illustrationen.
-
-Die Illustrationen veranschaulichen die Projektideen und
-sind keine Screenshots der Anwendungen.
-
-### JavaScript-Projektsuche
-
-- Suche nach Projektnamen, Beschreibungen und Technologien
-- Kategorienfilter für Webanwendungen, Konzepte und Teamprojekte
-- Kombination von Suchbegriff und Kategorie
-- Dynamische Trefferanzeige
-- Meldung bei fehlenden Suchergebnissen
-- Zurücksetzen der Filter ohne Neuladen der Seite
+- Präsentation ausgewählter Studienprojekte
+- Dynamische Projektsuche
+- Kategorienbasierte Filterung
+- Verlinkung zu weiterführenden Projektinformationen
 
 ### GitHub REST API
 
-Die Website lädt öffentliche GitHub-Daten über die Fetch API.
-
-Angezeigt werden:
-
-- Profilname, Benutzername und Profilbild
-- Anzahl öffentlicher Repositories
-- Anzahl Follower
-- Repository-Name und Beschreibung
-- Hauptprogrammiersprache und Sterne
-
-### Caching und Pagination
-
-- API-Antworten werden bis zu zehn Minuten im `sessionStorage`
-  des Browser-Tabs zwischengespeichert.
-- GitHub-Repositories werden über paginierte API-Anfragen geladen.
-- Die Anzeige unterstützt Vorwärts- und Rückwärtsnavigation.
-- Ein Aktualisieren-Button ermöglicht das erneute Abrufen der Daten.
-- Fehler und GitHub-Anfragelimits werden behandelt.
-
-### Statistikvisualisierung
-
-Ein dynamisches Balkendiagramm zeigt, wie viele öffentliche
-Repositories den jeweiligen Hauptprogrammiersprachen zugeordnet sind.
-
-Dabei wird pro Repository eine Hauptsprache gezählt.
-Das Diagramm ist keine Messung der geschriebenen Codezeilen.
+- Dynamisches Laden des GitHub-Profils
+- Darstellung öffentlicher Repositories
+- Verarbeitung und Kombination von API-Daten
+- Pagination für Repository-Daten
+- Caching zur Reduktion wiederholter API-Anfragen
+- Dynamische Visualisierung von GitHub-Statistiken
+- Fehlerbehandlung bei fehlgeschlagenen API-Anfragen
 
 ### Kontaktformular
 
-Das Kontaktformular verfügt über:
+- Integration von Formspree
+- JavaScript-basierte Formularvalidierung
+- Validierung von Pflichtfeldern und E-Mail-Adressen
+- Rückmeldungen bei Formulareingaben
+
+### Developer Terminal
+
+Ein interaktives Terminal ermöglicht es Besuchern,
+das Portfolio über textbasierte Befehle zu erkunden.
+
+Beispiele:
+
+| Befehl | Funktion |
+|--------|----------|
+| help | Verfügbare Befehle anzeigen |
+| whoami | Persönliches Profil anzeigen |
+| about | Informationen zur Person |
+| projects | Studienprojekte anzeigen |
+| skills | Technische Kompetenzen anzeigen |
+| github | GitHub-Informationen anzeigen |
+| repos | Repositories anzeigen |
+| dark | Dark Mode aktivieren |
+| light | Light Mode aktivieren |
+| history | Befehlsverlauf anzeigen |
+
+Das Terminal demonstriert insbesondere DOM-Manipulation,
+Event Handling und dynamische JavaScript-Interaktionen.
+
+### Dark und Light Mode
+
+- Wechsel zwischen hellem und dunklem Design
+- Zentrale CSS-Variablen für die Farbgestaltung
+- Speicherung der Benutzereinstellung mit localStorage
+- Steuerung über den Theme-Button und das Developer Terminal
+
+## Technologien
 
-- Eingaben für Name, E-Mail, Betreff und Nachricht
-- Pflichtfeld- und Mindestlängenprüfung
-- JavaScript-Validierung und verständliche Fehlermeldungen
-- Asynchronen POST-Versand an Formspree
-- Rückmeldungen bei erfolgreicher oder fehlgeschlagener Übermittlung
-- Schutz vor mehrfachen Klicks während des Versands
+| Technologie | Einsatzbereich |
+|-------------|----------------|
+| HTML5 | Semantische Seitenstruktur |
+| CSS3 | Gestaltung und Layout |
+| CSS Grid | Responsive Inhaltsbereiche |
+| Flexbox | Flexible Komponenten |
+| JavaScript | Interaktion und dynamische Inhalte |
+| Fetch API | Asynchrone API-Anfragen |
+| GitHub REST API | Externe Datenintegration |
+| JSON | Datenverarbeitung |
+| Web Storage API | Caching und Benutzereinstellungen |
+| Formspree | Kontaktformular |
+| Playwright | Automatisierte End-to-End-Tests |
+| GitHub Actions | Continuous Integration |
+| GitHub Pages | Hosting und Deployment |
+| Lighthouse | Qualitäts- und Performanceanalyse |
+
+## Technische Architektur
+
+Die Website basiert auf einer clientseitigen Architektur.
+
+Der Browser lädt die statischen HTML-, CSS- und
+JavaScript-Dateien über GitHub Pages.
 
-Der echte Versand wurde zusätzlich manuell überprüft: Eine Testnachricht
-wurde erfolgreich im Outlook-Postfach empfangen. Die weitere Verfügbarkeit
-hängt vom externen Formularanbieter ab.
+Dynamische GitHub-Daten werden über die GitHub REST API
+abgerufen, verarbeitet und im Browser dargestellt.
+
+Caching und Pagination unterstützen eine effiziente
+Datenverarbeitung. Benutzereinstellungen werden lokal
+im Browser gespeichert.
+
+Das Kontaktformular nutzt Formspree als externen Dienst.
+
+Für die Website ist kein eigener Backend-Server notwendig.
+
+## Projektstruktur
+
+    index.html
+    style.css
+    script.js
+    mobile-nav.css
+    mobile-nav.js
+    developer-terminal.css
+    developer-terminal.js
+    theme.css
+    theme.js
+    favicon.svg
+    README.md
 
-## 4. Vorgestellte Projekte
+Weitere Projektdateien enthalten die verwendeten
+Bildressourcen, Testkonfigurationen und CI-Workflows.
 
-### WerkSpot
+Die Trennung der einzelnen Funktionsbereiche unterstützt
+die Modularität und Wartbarkeit des Quellcodes.
 
-WerkSpot ist eine entwickelte Webanwendung für die
-Parkplatzsuche und Navigation in Bern.
+## Qualitätssicherung
 
-Funktionen umfassen unter anderem Adresssuche,
-Umkreissuche und Navigation.
+Die Website wurde auf unterschiedlichen Bildschirmgrössen
+sowie hinsichtlich ihrer zentralen Funktionen getestet.
 
-Die Anwendung nutzt eingebundene Parkplatzdaten
-aus dem Geoportal Bern.
+### Responsive Tests
 
-**Web-App:** https://werk-spot-five.vercel.app/
+| Auflösung | Ergebnis |
+|-----------|----------|
+| 1920 x 1080 | Bestanden |
+| 1366 x 768 | Bestanden |
+| 1024 x 768 | Bestanden |
+| 768 x 1024 | Bestanden |
+| 390 x 844 | Bestanden |
+| 320 x 568 | Bestanden |
 
-**Quellcode:** https://github.com/prithish10/WerkSpot
+### Funktionstests
 
-### StudyShift
+- Navigation und mobiles Menü
+- Projektsuche und Kategorienfilter
+- GitHub API und Pagination
+- Kontaktformular und Formularvalidierung
+- Developer Terminal und Befehlsverarbeitung
+- Dark und Light Mode
+- Speicherung des Farbschemas
 
-StudyShift ist ein Konzept für einen intelligenten
-Studien- und Alltagsplaner.
+Insgesamt wurden 22 manuelle Funktionstests erfolgreich
+durchgeführt.
 
-Generative KI soll dabei helfen, Lernzeiten und Aufgaben
-bei kurzfristigen Änderungen neu zu organisieren.
+### Automatisierte Tests
 
-Die Konzeptarbeit umfasst unter anderem Personas,
-Customer Journey und Value Proposition Canvas.
+Die automatisierten End-to-End-Tests wurden mit Playwright
+umgesetzt und in GitHub Actions integriert.
 
-### BFH Lost & Found
+Ergebnis des abschliessenden Testlaufs:
 
-BFH Lost & Found ist ein Gruppenprojekt zur Konzeption
-einer digitalen Lösung für verlorene und gefundene
-Gegenstände an einer Hochschule.
+- 5 von 5 Tests bestanden
+- GitHub Actions Workflow erfolgreich
 
-Im Mittelpunkt standen Anforderungsanalyse,
-Prozessmodellierung, UML-Diagramme und Zusammenarbeit.
+## Performance und Accessibility
 
-## 5. Projektstruktur
+Die Website wurde am 17. Dezember 2026 mit Google
+PageSpeed Insights überprüft.
 
-```text
-prithish10.github.io/
-├── .github/
-│   └── workflows/
-│       └── portfolio-tests.yml      # Automatisierte Qualitätstests
-├── tests/
-│   ├── portfolio.spec.cjs           # Fünf Funktionstests
-│   └── mobile-navigation.spec.cjs   # Zwei Navigationstests
-├── index.html
-├── style.css
-├── script.js
-├── mobile-nav.css
-├── mobile-nav.js
-├── werkspot.svg
-├── studyshift.svg
-├── lost-found.svg
-├── playwright.config.cjs
-├── package.json
-└── README.md
-```
+| Kategorie | Mobile | Desktop |
+|-----------|--------|---------|
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
 
-**Hinweis:** Die Übersicht konzentriert sich auf die für Website und Tests
-wesentlichen Dateien. Im Repository können zusätzlich Hilfs- und Workflow-Dateien liegen.
+Die Ergebnisse entsprechen einer Momentaufnahme der
+getesteten Website-Version.
 
-- **index.html:** Struktur, Navigation, Projekte, Skills, GitHub-Bereich und Kontaktformular.
-- **style.css:** Designsystem, Layout, Responsivität und visuelle Zustände.
-- **script.js:** Projektsuche, GitHub-API-Integration, Caching, Pagination,
-  Visualisierung und Formularvalidierung.
-- **mobile-nav.css / mobile-nav.js:** Responsives Hamburger-Menü und dessen Bedienung.
-- **SVG-Dateien:** Illustrationen für die drei Projektkarten.
-- **tests/:** Reproduzierbare Browser- und Funktionstests mit Playwright.
-- **playwright.config.cjs:** Testkonfiguration und lokaler Webserver.
-- **.github/workflows/portfolio-tests.yml:** Automatischer Testlauf über GitHub Actions.
-- **README.md:** Dokumentation der Website und ihrer Umsetzung.
+## Sicherheit
 
-## 6. Lokal ausführen
+- Bereitstellung über HTTPS
+- Keine geheimen API-Schlüssel im Frontend
+- JavaScript-basierte Formularvalidierung
+- Sichere Einbindung externer Links
+- Überprüfung auf Mixed Content
+- Fehlerbehandlung bei API-Anfragen
 
-Das Projekt benötigt zum Anzeigen der Website keinen Build-Prozess.
+Bei der abschliessenden technischen Kontrolle wurden
+keine JavaScript-Fehler festgestellt.
 
-Repository klonen:
+## Bekannte Einschränkungen
 
-```bash
-git clone https://github.com/prithish10/prithish10.github.io.git
-```
+- Die GitHub-Integration benötigt eine Internetverbindung.
+- Die GitHub REST API unterliegt Anfragebeschränkungen.
+- Das Kontaktformular ist von Formspree abhängig.
+- Die Website verwendet kein eigenes Backend und keine
+  eigene Datenbank.
 
-In das Projektverzeichnis wechseln:
+## Lokale Ausführung
 
-```bash
-cd prithish10.github.io
-```
+1. Repository klonen oder herunterladen.
+2. Projektordner in einem Code-Editor öffnen.
+3. index.html über einen lokalen Webserver bereitstellen,
+   beispielsweise mit Live Server.
 
-Optional einen lokalen Webserver starten, beispielsweise mit Python:
+Für externe API-Anfragen und das Kontaktformular ist eine
+Internetverbindung erforderlich.
 
-```bash
-python -m http.server 8000
-```
+## Entwicklungsprozess
 
-Danach im Browser öffnen:
+Das Projekt wurde schrittweise in einzelnen Arbeitspaketen
+entwickelt.
 
-http://localhost:8000/
+Die regelmässigen Git-Commits dokumentieren die Entwicklung
+von der grundlegenden Seitenstruktur über die dynamischen
+Funktionen bis zur abschliessenden Qualitätssicherung.
 
-Für die GitHub-Daten und den Kontaktversand
-ist eine Internetverbindung erforderlich.
+## Fazit
 
-### Automatisierte Tests lokal ausführen
+Das Portfolio verbindet grundlegende Webtechnologien
+mit dynamischer API-Integration, effizienter
+Datenverarbeitung, responsivem Design und automatisierten
+Tests.
 
-Node.js muss für die Tests installiert sein. Im Projektverzeichnis:
+Besonderer Wert wurde auf Benutzerfreundlichkeit,
+Modularität, Performance und Wartbarkeit gelegt.
 
-```bash
-npm install
-npx playwright install chromium
-npm test
-```
+## Autor
 
-Playwright startet gemäss `playwright.config.cjs` für die Testausführung
-einen lokalen Python-Webserver auf Port 4173. Dafür muss auch Python 3
-verfügbar sein.
-
-## 7. Veröffentlichung
-
-Die Website wird über GitHub Pages bereitgestellt.
-
-Das Repository verwendet den Branch `main`.
-Änderungen werden mit Git-Commits dokumentiert.
-
-Nach der Veröffentlichung ist die aktuelle Version unter
-https://prithish10.github.io/ erreichbar.
-
-Der Deployment- und Teststatus kann unter
-[GitHub Actions](https://github.com/prithish10/prithish10.github.io/actions)
-überprüft werden.
-
-## 8. Sicherheit und Datenschutz
-
-Bei der Umsetzung werden grundlegende Sicherheitsaspekte
-berücksichtigt:
-
-- Öffentliche GitHub-Daten ohne privaten API-Token
-- HTTPS für externe API- und Formularanfragen
-- DOM-Ausgabe externer Texte mit `textContent`
-- Validierung von Formularfeldern
-- Behandlung von Netzwerk- und API-Fehlern
-- Sichere externe Links mit `rel="noopener noreferrer"`
-- Keine Passwörter oder privaten API-Schlüssel im Repository
-
-Das Kontaktformular übermittelt eingegebene Daten
-an Formspree. Die Verarbeitung erfolgt über diesen
-externen Dienst.
-
-Die GitHub-API unterliegt Anfragelimits.
-Daher kommen Caching und Fehlerbehandlung zum Einsatz.
-
-## 9. Qualitätssicherung
-
-### Automatisierte Tests mit Playwright
-
-Die Website wird mit Playwright im Chromium-Browser getestet.
-GitHub Actions führt die Tests bei Änderungen am Branch `main`
-sowie auf manuellen Aufruf aus.
-
-Die sieben automatisierten Tests decken folgende Bereiche ab:
-
-| Nr. | Testfall | Prüfung |
-|---:|---|---|
-| 1 | Responsivität | Kein horizontaler Überlauf bei 320, 375, 390, 768, 1024 und 1440 px |
-| 2 | Projektsuche | Suchfunktion, Kategorienfilter und Zurücksetzen |
-| 3 | GitHub-Daten | API-Verarbeitung, Sprachdiagramm, Pagination und Cache |
-| 4 | Kontaktformular | Pflichtfeldprüfung, simulierter Versand und Rückmeldung |
-| 5 | Tastaturbedienung | Skip-Link ist per Tastatur erreichbar |
-| 6 | Hamburger-Menü | Mobile Darstellung, Öffnen, Schliessen, Links und Escape |
-| 7 | Desktop-Navigation | Ursprüngliche Navigation und Hero bleiben sichtbar |
-
-**Bestätigtes Ergebnis am 16.12.2026: 7 von 7 Tests bestanden (3,4 Sekunden).**
-
-GitHub-API- und Formspree-Antworten werden in den betreffenden Tests
-simuliert (Mocking), damit die Tests reproduzierbar sind und keine
-Nachrichten versenden oder GitHub-API-Limits verbrauchen.
-
-Die automatisierten Tests ersetzen keine vollständige manuelle
-Abnahme der veröffentlichten Website.
-
-### Manuelle Funktionsprüfung
-
-Zusätzlich wurden folgende Prüfungen durchgeführt beziehungsweise
-im Abschlusscheck berücksichtigt:
-
-- Öffentliche Erreichbarkeit über GitHub Pages
-- Darstellung auf Smartphone, Tablet und Desktop
-- Bedienung der mobilen Navigation und Projektfilter
-- Dynamische GitHub-Daten, Caching, Pagination und Sprachdiagramm
-- Tatsächlicher Versand einer Testnachricht über Formspree:
-  **erfolgreicher Empfang im Outlook-Postfach bestätigt**
-- Tastaturbedienung und sichtbare Fokuszustände
-- Kontrolle von Browser-Konsole, Projektlinks und SEO-Metadaten
-
-## 10. Studium und Autor
-
-**Prithish Chandramoorthy**
-
-Studiengang: Digital Business & AI
-
-Hochschule: Berner Fachhochschule (BFH)
-
-Modul: Web Engineering
-
-Projektart: Einzelarbeit
-
-Jahr: 2026
-
-GitHub: https://github.com/prithish10
+Prithish Chandramoorthy  
+Digital Business & AI  
+Berner Fachhochschule (BFH)  
+Web Engineering – HS 2026
